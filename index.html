@@ -1,10 +1,257 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>我的第一個網站</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio</title>
+    <style>
+        /* Base Reset & Variables */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        :root {
+            --bg-color: #f8f9fa;
+            --text-color: #333;
+            --primary-color: #24292e; /* GitHub Dark */
+            --accent-color: #0366d6;  /* GitHub Blue */
+            --card-bg: #ffffff;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        nav {
+            background-color: var(--primary-color);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .nav-links a {
+            margin-left: 20px;
+            transition: color 0.3s;
+        }
+        .nav-links a:hover {
+            color: #58a6ff;
+        }
+
+        /* Hero Section */
+        header {
+            background: linear-gradient(135deg, #24292e 0%, #1f2327 100%);
+            color: white;
+            text-align: center;
+            padding: 5rem 1rem;
+        }
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        header p {
+            font-size: 1.2rem;
+            color: #8b949e;
+            margin-bottom: 1.5rem;
+        }
+        .btn {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: white;
+            padding: 0.7rem 1.5rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        .btn:hover {
+            background-color: #1f75cb;
+        }
+
+        /* Container Layout */
+        .container {
+            max-width: 1050px;
+            margin: 0 auto;
+            padding: 3rem 1.5rem;
+        }
+
+        section {
+            margin-bottom: 3rem;
+        }
+        h2 {
+            border-bottom: 2px solid #e1e4e8;
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary-color);
+        }
+
+        /* Skills Tags */
+        .skills-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .skill-tag {
+            background-color: #e1e4e8;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        /* Projects Grid */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        .project-card {
+            background-color: var(--card-bg);
+            border: 1px solid #e1e4e8;
+            border-radius: 6px;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .project-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .project-card h3 {
+            margin-bottom: 0.5rem;
+            color: var(--accent-color);
+        }
+        .project-card p {
+            font-size: 0.95rem;
+            color: #586069;
+            margin-bottom: 1.5rem;
+        }
+        .project-links a {
+            text-decoration: none;
+            color: var(--primary-color);
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-right: 15px;
+        }
+        .project-links a:hover {
+            text-decoration: underline;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-color);
+            color: #8b949e;
+            text-align: center;
+            padding: 1.5rem;
+            font-size: 0.9rem;
+            margin-top: 4rem;
+        }
+    </style>
 </head>
 <body>
-    <h1>你好，我是 Sheng Chieh</h1>
-    <p>歡迎來到我的個人網站。</p>
+
+    <nav>
+        <a href="#">My Portfolio</a>
+        <div class="nav-links">
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <header>
+        <h1>Hi, I'm Your Name</h1>
+        <p>Specialist in Business Operations, Data Analysis & Digital Productivity</p>
+        <a href="https://github.com/YOUR-GITHUB-USERNAME" class="btn" target="_blank">View GitHub Profile</a>
+    </header>
+
+    <div class="container">
+        
+        <section id="about">
+            <h2>About Me</h2>
+            <p>Welcome to my personal homepage! I am a professional focused on optimizing business workflows, managing project logistics, and leveraging technology to solve everyday operational challenges. Take a look at some of my recent projects below.</p>
+        </section>
+
+        <section id="skills">
+            <h2>Skills & Tools</h2>
+            <div class="skills-grid">
+                <div class="skill-tag">Data Analysis</div>
+                <div class="skill-tag">Microsoft Excel (Advanced)</div>
+                <div class="skill-tag">Project Management</div>
+                <div class="skill-tag">Process Automation</div>
+                <div class="skill-tag">HTML / CSS</div>
+                <div class="skill-tag">GitHub</div>
+            </div>
+        </section>
+
+        <section id="projects">
+            <h2>Featured Projects</h2>
+            <div class="projects-grid">
+                
+                <div class="project-card">
+                    <div>
+                        <h3>Data Tracking Dashboard</h3>
+                        <p>An automated workbook setup featuring complex data validation, conditional array formulas, and dynamic operational trial calculations.</p>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://github.com/YOUR-GITHUB-USERNAME/YOUR-REPO-NAME" target="_blank">📂 Code Repo</a>
+                        <a href="#" target="_blank">🌐 Live Demo</a>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div>
+                        <h3>Logistics & Event Planner</h3>
+                        <p>A structured tool built to streamline vendor contract organization, coordinate timeline sequences, and optimize large-scale seating maps.</p>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://github.com/YOUR-GITHUB-USERNAME/YOUR-REPO-NAME" target="_blank">📂 Code Repo</a>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div>
+                        <h3>Personal Homepage</h3>
+                        <p>A clean, lightweight, responsive portfolio page hosted entirely via GitHub Pages to exhibit background background qualifications and technical projects.</p>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://github.com/YOUR-GITHUB-USERNAME/portfolio" target="_blank">📂 Code Repo</a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="contact">
+            <h2>Get In Touch</h2>
+            <p>If you'd like to collaborate, talk about data operations, or discuss opportunities, feel free to reach out via email or check out my social profiles.</p>
+            <p style="margin-top: 15px;">
+                <strong>Email:</strong> your.email@example.com <br>
+                <strong>GitHub:</strong> github.com/YOUR-GITHUB-USERNAME
+            </p>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Your Name. Powered by GitHub Pages.</p>
+    </footer>
+
 </body>
 </html>
